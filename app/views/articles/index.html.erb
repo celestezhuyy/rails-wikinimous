@@ -1,0 +1,14 @@
+<div class="d-flex justify-content-between bg-secondary-subtle p-3 align-items-center">
+  <%= link_to "Wikinimous", articles_path, class: "fs-4 text-dark link-underline link-underline-opacity-0 link-underline-opacity-100-hover" %>
+  <%= link_to "New Article", new_article_path, class: "btn btn-primary" %>
+</div>
+<div class="w-50 mx-auto pt-3">
+  <ul>
+    <% @articles.each do |article| %>
+      <li>
+        <%= link_to article.title, article_path(article), class: "fs-1 link-underline link-underline-opacity-0 link-underline-opacity-100-hover" %>
+        <p class="mb-1"><%= article.content.first(100) %></p>
+      </li>
+    <% end %>
+  </ul>
+</div>
